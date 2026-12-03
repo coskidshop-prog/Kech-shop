@@ -315,5 +315,56 @@ $("#sCopy").onclick=function(){
  if(!sellOk())return;var t=sellMsg();
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("#sMsg").textContent="Copied. Paste it to @Kechyshop on Telegram."}).catch(function(){$("#sMsg").textContent="Could not copy. Use the WhatsApp button instead."})};
 </script>
+<script type="module">
+  import { initializeApp } from "https:www.//gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  
+  import { getFirestore, collection, onSnapshot, query, orderBy } from "https:www //gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBuJU314_hDCbs132N9V02paYUpcJR21qc",
+      authDomain: "kech-18395.firebaseapp.com",
+      
+    
+    projectId: "kech-18395",
+    storageBucket: "kech-18395.firebasestorage.app",
+    messagingSenderId: "308061537012",
+    appId: "1:308061537012:web:1ee65386e7ebe7fd02d4a1"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const baseACC = ACC.slice(); // Keep your existing KS-01 to KS-10 accounts
+
+  const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
+  onSnapshot(q, (snapshot) => {
+    const liveAccounts = [];
+    snapshot.forEach((docSnap) => {
+      const d = docSnap.data();
+      const imgKey = "fb_" + docSnap.id;
+      IMG[imgKey] = d.imageUrl; // Register Cloudinary image in IMG map
+
+      liveAccounts.push({
+        id: d.code || docSnap.id.slice(0, 6).toUpperCase(),
+        t: d.name,
+        lv: Number(d.lv) || 60,
+        items: Number(d.items) || 0,
+        gold: Number(d.gold) || 0,
+        dia: Number(d.dia) || 0,
+        price: Number(d.price) || 0,
+        img: imgKey,
+        inc: d.inc && d.inc.length ? d.inc : [d.description || "Verified Free Fire account"]
+      });
+    });
+
+    // Put newly uploaded accounts at the top, followed by existing accounts
+    ACC = liveAccounts.concat(baseACC);
+    if (typeof $("#sAvail") !== "undefined" && $("#sAvail")) {
+      $("#sAvail").textContent = ACC.length;
+    }
+    render();
+  });
+</script>
+
 </body>
 </html>
