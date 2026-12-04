@@ -316,9 +316,9 @@ $("#sCopy").onclick=function(){
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("#sMsg").textContent="Copied. Paste it to @Kechyshop on Telegram."}).catch(function(){$("#sMsg").textContent="Could not copy. Use the WhatsApp button instead."})};
 </script>
 <script type="module">
-  import { initializeApp } from "https:www.//gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   
-  import { getFirestore, collection, onSnapshot, query, orderBy } from "https:www //gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
   
 
   const firebaseConfig = {
